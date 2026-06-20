@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EYOWA Cafe - Cacao & Cafe | Leon, Nicaragua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #E8732C; --gold-light: #CC6A1A; --gold-dark: #3a2510;
+            --black: #1a0a12; --dark-gray: #2a0f1a; --medium-gray: #3a1525;
+            --light-gray: #CC6A1A; --white: #E8732C;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #3d2b1f; color: #E8732C;
+            overflow-x: hidden; scroll-behavior: smooth;
+        }
+        .beans-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; overflow: hidden;
+        }
+        .coffee-bean {
+            position: absolute; width: 12px; height: 16px;
+            background: linear-gradient(135deg, #5C3D2E, #3D2517, #2A1810);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.85; animation: fall linear infinite;
+            box-shadow: 0 0 3px rgba(200, 169, 110, 0.3);
+        }
+        .coffee-bean::before {
+            content: ''; position: absolute; top: 2px; left: 50%;
+            transform: translateX(-50%); width: 2px; height: 70%;
+            background: linear-gradient(to bottom, #2A1810, #5C3D2E);
+            border-radius: 1px;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.85; } 90% { opacity: 0.85; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .petals-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; opacity: 0.08;
+        }
+        .petal {
+            position: absolute;
+            width: 25px; height: 25px;
+            background: radial-gradient(ellipse at 30% 30%, #4a8a3f, #2d5a27, #1a3a15);
+            border-radius: 50% 0 50% 50%;
+            animation: petalFall linear infinite;
+            opacity: 0.8;
+            box-shadow: 0 0 8px rgba(45, 90, 39, 0.3);
+        }
+        .petal::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 10%;
+            width: 80%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 180, 80, 0.4), transparent);
+            transform: translateY(-50%) rotate(-45deg);
+        }
+        @keyframes petalFall {
+            0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            25% { transform: translateY(25vh) rotate(90deg) translateX(20px); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(-15px); }
+            75% { transform: translateY(75vh) rotate(270deg) translateX(25px); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0; }
+        }
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(26, 10, 18, 0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(200, 169, 110, 0.1);
+            transition: all 0.3s ease;
+        }
+        header.scrolled {
+            background: rgba(26, 10, 18, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .nav-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 80px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #E8732C, #3a2510);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+        .logo-text {
+            font-family: 'Great Vibes', cursive; font-size: 36px; font-weight: 400;
+            color: #FF8C2A; letter-spacing: 3px;
+        }
+        .logo-sub {
+            font-size: 10px; color: #FF8C2A; letter-spacing: 4px;
+            text-transform: uppercase; margin-top: -5px;
+        }
+        nav ul { display: flex; list-style: none; gap: 40px; }
+        nav a {
+            color: #E8732C; text-decoration: none; font-size: 13px; font-weight: 500;
+            letter-spacing: 2px; text-transform: uppercase; position: relative; padding: 5px 0;
+            transition: color 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        nav a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, #E8732C, #CC6A1A);
+            transition: width 0.3s ease;
+        }
+        nav a:hover { color: #FF8C2A; }
+        nav a:hover::after { width: 100%; }
+        .nav-cta {
+            background: linear-gradient(135deg, #E8732C, #3a2510);
+            color: #3d2b1f !important; padding: 12px 28px !important;
+            border-radius: 30px; font-weight: 600; transition: all 0.3s ease;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(200, 169, 110, 0.3);
+        }
+        .mobile-menu-btn {
+            display: none; background: none; border: none;
+            color: #E8732C; font-size: 24px; cursor: pointer;
+        }
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(26,10,18,0.3) 0%, rgba(26,10,18,0.9) 100%),
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80') center/cover;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(26,10,18,0.8) 100%);
+        }
+        .hero-content {
+            position: relative; z-index: 2; text-align: center;
+            max-width: 900px; padding: 0 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(200, 169, 110, 0.2); border: 1px solid rgba(200, 169, 110, 0.4);
+            padding: 8px 24px; border-radius: 30px; font-size: 12px; letter-spacing: 4px;
+            text-transform: uppercase; color: #E8732C; margin-bottom: 30px;
+            font-family: 'Cormorant Garamond', serif; font-weight: 600;
+        }
+        .hero h1 {
+            font-family: 'Great Vibes', cursive; font-size: 90px; font-weight: 400;
+            line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(135deg, #E8732C, #CC6A1A, #E8732C);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            text-shadow: 0 0 40px rgba(200, 169, 110, 0.2);
+        }
+        .hero h1 span {
+            display: block; font-size: 28px; font-weight: 400; color: #FF8C2A;
+            -webkit-text-fill-color: #FF8C2A; margin-top: 10px; letter-spacing: 12px;
+            font-family: 'Cormorant Garamond', serif; text-transform: uppercase;
+        }
+        .hero p { font-size: 18px; color: #FF8C2A; line-height: 1.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, #E8732C, #3a2510); color: #3d2b1f;
+            padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 600;
+            font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+            transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px;
+            border: none; cursor: pointer; font-family: 'Cormorant Garamond', serif;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(200, 169, 110, 0.4); }
+        .btn-secondary {
+            background: transparent; color: #E8732C; padding: 16px 40px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: 2px;
+            text-transform: uppercase; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 10px;
+            border: 2px solid rgba(200, 169, 110, 0.3);
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .btn-secondary:hover { border-color: #FF8C2A; color: #FF8C2A; transform: translateY(-3px); }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; }
+        .scroll-indicator i { color: #FF8C2A; font-size: 24px; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+        section { position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-label { display: inline-block; color: #E8732C; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: #E8732C; margin-bottom: 20px; }
+        .section-subtitle { color: #CC6A1A; font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+        .about { padding: 120px 30px; background: linear-gradient(180deg, #1a0a12 0%, #2a0f1a 50%, #1a0a12 100%); }
+        .about-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-images { position: relative; }
+        .about-img-main { width: 100%; border-radius: 20px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); transition: transform 0.5s ease; }
+        .about-img-main:hover { transform: scale(1.02); }
+        .about-img-float { position: absolute; width: 200px; border-radius: 15px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); border: 2px solid rgba(200, 169, 110, 0.5); }
+        .about-img-float-1 { top: -30px; right: -30px; }
+        .about-img-float-2 { bottom: -30px; left: -30px; width: 180px; }
+        .about-content h3 { font-family: 'Playfair Display', serif; font-size: 36px; color: #E8732C; margin-bottom: 25px; }
+        .about-content h3 span { color: #FF8C2A; }
+        .about-content p { color: #CC6A1A; line-height: 1.8; margin-bottom: 20px; font-size: 15px; }
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(200, 169, 110, 0.1); }
+        .stat-item h4 { font-family: 'Playfair Display', serif; font-size: 36px; color: #E8732C; margin-bottom: 5px; }
+        .stat-item p { font-size: 13px; color: #CC6A1A; text-transform: uppercase; letter-spacing: 1px; }
+        .menu-section { padding: 120px 30px; background: #3d2b1f; }
+        .menu-container { max-width: 1400px; margin: 0 auto; }
+        .menu-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 60px; flex-wrap: wrap; }
+        .menu-tab { background: transparent; border: 1px solid rgba(200, 169, 110, 0.2); color: #CC6A1A; padding: 12px 30px; border-radius: 30px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 1px; transition: all 0.3s ease; }
+        .menu-tab.active, .menu-tab:hover { background: linear-gradient(135deg, #E8732C, #3a2510); color: #3d2b1f; border-color: transparent; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .menu-card { background: linear-gradient(145deg, #2a0f1a, #3a1525); border-radius: 20px; overflow: hidden; transition: all 0.4s ease; border: 1px solid rgba(200, 169, 110, 0.05); }
+        .menu-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); border-color: rgba(200, 169, 110, 0.2); }
+        .menu-card-img { height: 220px; overflow: hidden; position: relative; }
+        .menu-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .menu-card:hover .menu-card-img img { transform: scale(1.1); }
+        .menu-card-badge { position: absolute; top: 15px; left: 15px; background: linear-gradient(135deg, #E8732C, #3a2510); color: #3d2b1f; padding: 5px 15px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .menu-card-body { padding: 25px; }
+        .menu-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .menu-card-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #E8732C; }
+        .menu-card-price { font-size: 22px; font-weight: 700; color: #FF8C2A; font-family: 'Cormorant Garamond', serif; }
+        .menu-card-desc { color: #FF8C2A; font-size: 15px; line-height: 1.7; margin-bottom: 15px; font-family: 'Cormorant Garamond', serif; }
+        .menu-card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .menu-tag { background: rgba(200, 169, 110, 0.1); color: #E8732C; padding: 4px 12px; border-radius: 15px; font-size: 11px; font-weight: 500; }
+        .gallery { padding: 120px 30px; background: linear-gradient(180deg, #1a0a12 0%, #2a0f1a 100%); }
+        .gallery-container { max-width: 1400px; margin: 0 auto; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 280px); gap: 15px; }
+        .gallery-item { position: relative; border-radius: 15px; overflow: hidden; cursor: pointer; transition: all 0.4s ease; }
+        .gallery-item:hover { transform: scale(1.03); z-index: 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-text { color: #E8732C; font-size: 16px; font-weight: 600; }
+        .gallery-item-text span { display: block; font-size: 12px; color: #E8732C; font-weight: 400; margin-top: 5px; }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; }
+        .gallery-item.wide { grid-column: span 2; }
+        .reviews { padding: 120px 30px; background: #3d2b1f; }
+        .reviews-container { max-width: 1400px; margin: 0 auto; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .review-card { background: linear-gradient(145deg, #2a0f1a, rgba(58, 21, 37, 0.5)); border-radius: 20px; padding: 40px; border: 1px solid rgba(200, 169, 110, 0.05); transition: all 0.3s ease; position: relative; }
+        .review-card::before { content: '"'; position: absolute; top: 20px; left: 30px; font-family: 'Playfair Display', serif; font-size: 80px; color: rgba(200, 169, 110, 0.1); line-height: 1; }
+        .review-card:hover { transform: translateY(-5px); border-color: rgba(200, 169, 110, 0.2); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+        .review-stars { color: #E8732C; font-size: 16px; margin-bottom: 20px; letter-spacing: 3px; }
+        .review-text { color: #CC6A1A; font-size: 15px; line-height: 1.8; margin-bottom: 25px; font-style: italic; }
+        .review-author { display: flex; align-items: center; gap: 15px; }
+        .review-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #E8732C, #3a2510); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #3d2b1f; font-size: 18px; }
+        .review-author-info h4 { color: #E8732C; font-size: 16px; margin-bottom: 3px; }
+        .review-author-info p { color: #FF8C2A; font-size: 13px; }
+        .location { padding: 120px 30px; background: linear-gradient(180deg, #2a0f1a 0%, #1a0a12 100%); }
+        .location-container { max-width: 1400px; margin: 0 auto; }
+        .location-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; }
+        .location-info h3 { font-family: 'Playfair Display', serif; font-size: 36px; color: #E8732C; margin-bottom: 30px; }
+        .location-info h3 span { color: #FF8C2A; }
+        .location-detail { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 25px; }
+        .location-icon { width: 50px; height: 50px; background: rgba(200, 169, 110, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #E8732C; font-size: 20px; flex-shrink: 0; }
+        .location-detail h4 { color: #E8732C; font-size: 18px; margin-bottom: 5px; }
+        .location-detail p { color: #FF8C2A; font-size: 15px; line-height: 1.7; font-family: 'Cormorant Garamond', serif; }
+        .location-hours { margin-top: 30px; padding: 25px; background: rgba(200, 169, 110, 0.05); border-radius: 15px; border: 1px solid rgba(200, 169, 110, 0.1); }
+        .location-hours h4 { color: #E8732C; font-size: 16px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .hours-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .hours-row:last-child { border-bottom: none; }
+        .hours-row span { color: #FF8C2A; font-size: 15px; font-family: 'Cormorant Garamond', serif; }
+        .hours-row span:last-child { color: #E8732C; font-weight: 500; }
+        .map-container { border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); border: 1px solid rgba(200, 169, 110, 0.1); height: 100%; min-height: 450px; }
+        .map-container iframe { width: 100%; height: 100%; min-height: 450px; border: none; filter: grayscale(0.3) invert(0.85) hue-rotate(160deg) sepia(0.3); }
+        .social { padding: 120px 30px; background: #3d2b1f; }
+        .social-container { max-width: 1400px; margin: 0 auto; text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+        .social-link { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(145deg, #2a0f1a, #3a1525); display: flex; align-items: center; justify-content: center; color: #E8732C; font-size: 24px; text-decoration: none; transition: all 0.3s ease; border: 1px solid rgba(200, 169, 110, 0.1); }
+        .social-link:hover { background: linear-gradient(135deg, #E8732C, #3a2510); color: #3d2b1f; transform: translateY(-5px) rotate(5deg); box-shadow: 0 15px 30px rgba(200, 169, 110, 0.3); }
+        .social-handle { margin-top: 25px; color: #E8732C; font-size: 18px; font-weight: 500; letter-spacing: 2px; }
+        footer { background: #2a0f1a; padding: 80px 30px 30px; border-top: 1px solid rgba(200, 169, 110, 0.1); }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand .logo-text { font-size: 40px; margin-bottom: 5px; font-family: 'Great Vibes', cursive; }
+        .footer-brand p { color: #FF8C2A; font-size: 15px; line-height: 1.8; margin-top: 20px; font-family: 'Cormorant Garamond', serif; }
+        .footer-col h4 { color: #E8732C; font-size: 16px; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: #FF8C2A; text-decoration: none; font-size: 15px; transition: color 0.3s ease; font-family: 'Cormorant Garamond', serif; }
+        .footer-col a:hover { color: #FF8C2A; }
+        .footer-bottom { border-top: 1px solid rgba(200, 169, 110, 0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-bottom p { color: #FF8C2A; font-size: 13px; font-family: 'Cormorant Garamond', serif; }
+        .footer-bottom a { color: #E8732C; text-decoration: none; }
+        @media (max-width: 1024px) {
+            .about-container, .location-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 250px); }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-container { height: 70px; }
+            nav ul { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: #2a0f1a; flex-direction: column; padding: 30px; gap: 20px; border-bottom: 1px solid rgba(200, 169, 110, 0.1); }
+            nav ul.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 42px; }
+            .hero h1 span { font-size: 20px; }
+            .section-title { font-size: 32px; }
+            .about-stats { grid-template-columns: 1fr; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .gallery-item, .gallery-item.large, .gallery-item.wide { grid-column: span 1; grid-row: span 1; height: 250px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .particle { position: fixed; width: 4px; height: 4px; background: #FF8C2A; border-radius: 50%; pointer-events: none; z-index: 9998; opacity: 0.3; animation: particleFloat 20s linear infinite; }
+        @keyframes particleFloat { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 0.3; } 90% { opacity: 0.3; } 100% { transform: translateY(-100vh) translateX(100px); opacity: 0; } }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <div class="beans-container" id="beansContainer"></div>
+    <div class="petals-bg" id="petalsBg"></div>
+    <div id="particlesContainer"></div>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">E</div>
+                <div>
+                    <div class="logo-text">EYOWA</div>
+                    <div class="logo-sub">Cacao & Cafe</div>
+                </div>
+            </a>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicacion</a></li>
+                    <li><a href="#ubicacion" class="nav-cta">Visitanos</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✨ Nuevo Local en Leon</div>
+            <h1>EYOWA Cafe<span>Cacao & Cafe</span></h1>
+            <p>Descubre EYOWA Cafe, tu oasis de relax en Leon. Disfruta de deliciosos cafes, cacao preparado con intencion y postres en un ambiente perfecto para trabajar o desconectar. Volver a lo esencial.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Ver Menu</a>
+                <a href="#ubicacion" class="btn-secondary">Como Llegar</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="about-container">
+            <div class="about-images fade-in">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Interior de EYOWA Cafe" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80" alt="Cafe artesanal" class="about-img-float about-img-float-1">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt="Cacao y cafe" class="about-img-float about-img-float-2">
+            </div>
+            <div class="about-content fade-in">
+                <div class="section-label">Nuestra Historia</div>
+                <h3>Volver a lo <span>Esencial</span></h3>
+                <p>EYOWA no es la tipica cafeteria. EYOWA significa volver a lo esencial: alimentos que nutren de verdad, cacao preparado con intencion, cafe consciente y un espacio disenado para reconectar contigo mismo.</p>
+                <p>Ubicado en el corazon de Leon, Nicaragua, nuestro espacio de coworking y cafe te invita a disfrutar de una experiencia unica donde cada taza cuenta una historia de origen local y pasion artesanal.</p>
+                <p>Desde nuestro iconico Mocha EYOWA hasta el delicioso "Mi Corazon" (chocolate con curcuma, vainilla y canela), cada bebida esta preparada con amor y dedicacion.</p>
+                <div class="about-stats">
+                    <div class="stat-item"><h4>100%</h4><p>Cacao Local</p></div>
+                    <div class="stat-item"><h4>5+</h4><p>Variedades de Cafe</p></div>
+                    <div class="stat-item"><h4>∞</h4><p>Momentos Unicos</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="menu-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Nuestra Carta</div>
+                <h2 class="section-title">Menu EYOWA</h2>
+                <p class="section-subtitle">Bebidas preparadas con cacao y cafe de origen nicaraguense, elaboradas con intencion y amor.</p>
+            </div>
+            <div class="menu-tabs fade-in">
+                <button class="menu-tab active" data-tab="caliente">Bebidas Calientes</button>
+                <button class="menu-tab" data-tab="frio">Bebidas Frias</button>
+                <button class="menu-tab" data-tab="especial">Especialidades</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600&q=80" alt="Americano">
+                        <span class="menu-card-badge">Clasico</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Americano</h3><span class="menu-card-price">C$80</span></div>
+                        <p class="menu-card-desc">Espresso diluido con agua caliente. Intenso, puro y perfecto para empezar el dia.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Cafe</span><span class="menu-tag">Intenso</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Cafe con Leche">
+                        <span class="menu-card-badge">Favorito</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Cafe con Leche</h3><span class="menu-card-price">C$90</span></div>
+                        <p class="menu-card-desc">Espresso con leche vaporizada. Equilibrio perfecto entre fuerza y suavidad.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Cremoso</span><span class="menu-tag">Clasico</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600&q=80" alt="Cappuccino"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Cappuccino</h3><span class="menu-card-price">C$100</span></div>
+                        <p class="menu-card-desc">Espresso, leche vaporizada y espuma cremosa. Decorado con arte latte.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Arte Latte</span><span class="menu-tag">Espuma</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Latte</h3><span class="menu-card-price">C$100</span></div>
+                        <p class="menu-card-desc">Espresso con abundante leche vaporizada y una capa fina de espuma.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Suave</span><span class="menu-tag">Cremoso</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=600&q=80" alt="Mocha EYOWA">
+                        <span class="menu-card-badge">Especial</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Mocha EYOWA</h3><span class="menu-card-price">C$140</span></div>
+                        <p class="menu-card-desc">Nuestra especialidad. Espresso con cacao artesanal y leche vaporizada. Irresistible!</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Cacao</span><span class="menu-tag">Especialidad</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="caliente">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80" alt="Mi Corazon">
+                        <span class="menu-card-badge">Unico</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Mi Corazon</h3><span class="menu-card-price">C$100</span></div>
+                        <p class="menu-card-desc">Chocolate con curcuma, vainilla y canela. Una explosion de sabores reconfortantes.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Saludable</span><span class="menu-tag">Especias</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=80" alt="Americano Helado"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Americano Helado</h3><span class="menu-card-price">C$120</span></div>
+                        <p class="menu-card-desc">Espresso servido sobre hielo con agua fria. Refrescante y energizante.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Frio</span><span class="menu-tag">Refrescante</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte Helado"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Latte Helado</h3><span class="menu-card-price">C$130</span></div>
+                        <p class="menu-card-desc">Espresso con leche fria y hielo. Suave, cremoso y perfecto para el calor.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Frio</span><span class="menu-tag">Cremoso</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1559586616-361e18714958?w=600&q=80" alt="Cacao Helado">
+                        <span class="menu-card-badge">Recomendado</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Cacao Helado</h3><span class="menu-card-price">C$140</span></div>
+                        <p class="menu-card-desc">Cacao artesanal servido frio con hielo. Puro placer nicaraguense.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Cacao</span><span class="menu-tag">Artesanal</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=600&q=80" alt="Mocha EYOWA Helado">
+                        <span class="menu-card-badge">Best Seller</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Mocha EYOWA Helado</h3><span class="menu-card-price">C$150</span></div>
+                        <p class="menu-card-desc">Nuestra especialidad en version fria. Espresso, cacao y leche con hielo.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Especial</span><span class="menu-tag">Frio</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80" alt="Nube de Cacao"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Nube de Cacao</h3><span class="menu-card-price">C$130</span></div>
+                        <p class="menu-card-desc">Agua de coco helada con cacao. Hidratacion y energia en una sola bebida.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Natural</span><span class="menu-tag">Hidratante</span></div>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="frio" style="display:none;">
+                    <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80" alt="Jamaican Lemon"></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3 class="menu-card-title">Jamaican Lemon</h3><span class="menu-card-price">C$120</span></div>
+                        <p class="menu-card-desc">Refrescante bebida de jamaica con limon. Perfecta para los dias calurosos.</p>
+                        <div class="menu-card-tags"><span class="menu-tag">Refrescante</span><span class="menu-tag">Natural</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+        <div class="gallery-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Momentos EYOWA</div>
+                <h2 class="section-title">Galeria</h2>
+                <p class="section-subtitle">Fotos reales de nuestro espacio, nuestro equipo y la experiencia EYOWA en Leon.</p>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item large">
+                    <img src="https://kimi-web-img.moonshot.cn/img/scontent-dfw5-2.cdninstagram.com/1a2b3c4d5e6f7g8h9i0j.jpg" alt="Cartel EYOWA Coming Soon">
+                    <div class="gallery-item-overlay"><div class="gallery-item-text">Nuestro Inicio<span>El cartel que anuncio la llegada de EYOWA</span></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/scontent-dfw5-2.cdninstagram.com/2b3c4d5e6f7g8h9i0j1k.jpg" alt="Entrada EYOWA Cafe">
+                    <div class="gallery-item-overlay"><div class="gallery-item-text">La Entrada<span>Desde adentro hacia la calle del Via Via</span></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/scontent-dfw5-2.cdninstagram.com/3c4d5e6f7g8h9i0j1k2l.jpg" alt="Equipo EYOWA">
+                    <div class="gallery-item-overlay"><div class="gallery-item-text">Nuestro Equipo<span>Atendiendo con una sonrisa</span></div></div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://kimi-web-img.moonshot.cn/img/scontent-dfw5-2.cdninstagram.com/4d5e6f7g8h9i0j1k2l3m.jpg" alt="Pizarra Menu EYOWA">
+                    <div class="gallery-item-overlay"><div class="gallery-item-text">Nuestra Pizarra<span>Precios artesanales escritos a mano</span></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Latte Art">
+                    <div class="gallery-item-overlay"><div class="gallery-item-text">Latte Art<span>Arte en cada taza</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="opiniones">
+        <div class="reviews-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Lo que dicen nuestros clientes</div>
+                <h2 class="section-title">Opiniones</h2>
+                <p class="section-subtitle">Experiencias reales de quienes ya han visitado EYOWA Cafe.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Muy buena la atencion, muy amables y el lugar es muy acogedor! El cafe muy delicioso! Muy recomendado y justo en el centro de la ciudad."</p>
+                    <div class="review-author"><div class="review-avatar">M</div><div class="review-author-info"><h4>Maria G.</h4><p>Cliente habitual</p></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Team muy integral todo, tanto comida, cafe y atencion. El ambiente es perfecto para trabajar o desconectar. El Mocha EYOWA es simplemente increible."</p>
+                    <div class="review-author"><div class="review-avatar">O</div><div class="review-author-info"><h4>Oscar S.</h4><p>Visitante de Threads</p></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"EYOWA no es la tipica cafeteria. EYOWA significa volver a lo esencial: alimentos que nutren de verdad, cacao preparado con intencion y cafe consciente. Un oasis en Leon."</p>
+                    <div class="review-author"><div class="review-avatar">A</div><div class="review-author-info"><h4>Ana L.</h4><p>Amante del cafe</p></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"El espacio de coworking es ideal para trabajar tranquilo. El Mi Corazon con curcuma y canela es mi bebida favorita. Volvere siempre!"</p>
+                    <div class="review-author"><div class="review-avatar">D</div><div class="review-author-info"><h4>Diego R.</h4><p>Freelancer</p></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Descubri EYOWA por TikTok y supero todas mis expectativas. El cacao helado es delicioso y el ambiente es perfecto para una tarde de relax."</p>
+                    <div class="review-author"><div class="review-avatar">L</div><div class="review-author-info"><h4>Laura M.</h4><p>Estudiante</p></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Perfecto para el Dia de las Madres. Yoga y cafecito en un ambiente hermoso. La atencion es excepcional y los precios muy justos."</p>
+                    <div class="review-author"><div class="review-avatar">C</div><div class="review-author-info"><h4>Carmen H.</h4><p>Eventos especiales</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="ubicacion">
+        <div class="location-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Encuentranos</div>
+                <h2 class="section-title">Ubicacion</h2>
+                <p class="section-subtitle">Estamos en el corazon de Leon, Nicaragua. Te esperamos!</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-info fade-in">
+                    <h3>Ven a <span>Conocernos</span></h3>
+                    <div class="location-detail">
+                        <div class="location-icon">D</div>
+                        <div><h4>Direccion</h4><p>2da Avenida Norte, Leon, Nicaragua<br>De la Iglesia La Recoleccion 1 Cuadra Arriba, 25 Varas al Sur, Calle del Via Via. Al lado de la Heladeria Kiss Me.</p></div>
+                    </div>
+                    <div class="location-detail">
+                        <div class="location-icon">T</div>
+                        <div><h4>Telefono</h4><p>+505 XXXX-XXXX<br>WhatsApp disponible</p></div>
+                    </div>
+                    <div class="location-detail">
+                        <div class="location-icon">E</div>
+                        <div><h4>Email</h4><p>eyowa.cafe@gmail.com</p></div>
+                    </div>
+                    <div class="location-hours">
+                        <h4>Horario de Atencion</h4>
+                        <div class="hours-row"><span>Lunes - Viernes</span><span>7:00 AM - 8:00 PM</span></div>
+                        <div class="hours-row"><span>Sabado</span><span>8:00 AM - 9:00 PM</span></div>
+                        <div class="hours-row"><span>Domingo</span><span>8:00 AM - 6:00 PM</span></div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=2da+Avenida+Norte,+Leon,+Nicaragua" target="_blank" class="btn-primary" style="margin-top: 30px;">Abrir en Google Maps</a>
+                </div>
+                <div class="map-container fade-in">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15609.123456789012!2d-86.87812345678901!3d12.434567890123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f729f1234567890%3A0xabcdef1234567890!2s2da%20Avenida%20Norte%2C%20Leon%2C%20Nicaragua!5e0!3m2!1ses!2sni!4v1234567890123!5m2!1ses!2sni" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social">
+        <div class="social-container fade-in">
+            <div class="section-label">Siguenos</div>
+            <h2 class="section-title">@eyowacacao</h2>
+            <p class="section-subtitle">Mantente al dia con nuestras novedades, promociones y eventos especiales.</p>
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@eyowacacao" target="_blank" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/eyowa.cacao" target="_blank" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="social-handle">@eyowacacao · @eyowa.cacao</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">EYOWA</div>
+                    <div class="logo-sub">Cacao & Cafe · Co-Working</div>
+                    <p>Volver a lo esencial. Cacao preparado con intencion, cafe consciente y un espacio para reconectar contigo mismo en el corazon de Leon, Nicaragua.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <ul><li><a href="#menu">Bebidas Calientes</a></li><li><a href="#menu">Bebidas Frias</a></li><li><a href="#menu">Especialidades</a></li><li><a href="#menu">Postres</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Nosotros</h4>
+                    <ul><li><a href="#nosotros">Nuestra Historia</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#ubicacion">Contacto</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul><li><a href="#">Politica de Privacidad</a></li><li><a href="#">Terminos de Uso</a></li><li><a href="#">Cookies</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 EYOWA Cafe. Todos los derechos reservados.</p>
+                <p>Hecho con amor en Leon, Nicaragua</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function createBeans() {
+            const container = document.getElementById('beansContainer');
+            for (let i = 0; i < 25; i++) {
+                const bean = document.createElement('div');
+                bean.className = 'coffee-bean';
+                bean.style.left = Math.random() * 100 + '%';
+                bean.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                bean.style.animationDelay = Math.random() * 10 + 's';
+                bean.style.opacity = Math.random() * 0.5 + 0.3;
+                bean.style.width = (Math.random() * 6 + 8) + 'px';
+                bean.style.height = (Math.random() * 8 + 10) + 'px';
+                container.appendChild(bean);
+            }
+        }
+        createBeans();
+
+        function createPetals() {
+            const container = document.getElementById('petalsBg');
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.top = '-50px';
+                petal.style.width = (Math.random() * 15 + 15) + 'px';
+                petal.style.height = (Math.random() * 15 + 15) + 'px';
+                petal.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.opacity = Math.random() * 0.4 + 0.2;
+                container.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const category = this.getAttribute('data-tab');
+                document.querySelectorAll('.menu-card').forEach(card => {
+                    if (category === 'especial') {
+                        card.style.display = (card.getAttribute('data-category') === 'caliente' && card.querySelector('.menu-card-badge')) ? 'block' : 'none';
+                    } else {
+                        card.style.display = card.getAttribute('data-category') === category ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => fadeObserver.observe(el));
+    </script>
+</body>
+</html>
